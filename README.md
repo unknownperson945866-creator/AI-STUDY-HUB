@@ -1,24 +1,24 @@
 # AI STUDY HUB
 
-A mobile-first AI learning platform for school students and competitive-exam preparation.
+Mobile-first student learning platform starter.
 
-## Planned modules
-- Student registration, login and private profiles
-- Class, board, subject and exam preferences
-- AI-generated practice papers and mock tests
-- Configurable per-question timers and whole-paper timers
-- Daily study tasks, revision and progress tracking
-- Saved papers and quiz history
-- Dark and light themes
+## Included
+- Supabase email/password registration and login
+- Private student profiles and preferences
+- AI question-paper generation API (server-side AI key)
+- Class, board, exam, subject, topic, difficulty and question-count settings
+- Per-question countdown timer
+- Save generated papers to a private account
+- Daily study-task checklist and dark/light theme
 
-## Initial stack
-- React + Vite + TypeScript + Tailwind CSS
-- Node.js + Express API
-- Supabase Auth + PostgreSQL with Row Level Security
-- Server-side AI provider integration
+## Setup
+1. Install Node.js 20+.
+2. Create a Supabase project and run `supabase/schema.sql` in its SQL Editor.
+3. Copy `client/.env.example` to `client/.env.local`; add the Supabase URL and anon key.
+4. Copy `server/.env.example` to `server/.env`; add Supabase URL, service-role key and AI provider API key.
+5. Run `npm install` and then `npm run dev` from the repository root.
 
-## Security notes
-Never commit `.env` files, AI provider keys, or Supabase service-role keys. Keep secrets only in server environment variables. Student profiles and saved papers must be protected by per-user Row Level Security.
+Never commit `.env` files. Never expose the Supabase service-role key or AI key in browser code. Configure email confirmation and recovery before public launch. Add rate limits, abuse protection, privacy policy, monitoring and backups before production deployment.
 
-## Project status
-Starter source is being added. Deployment and end-to-end testing are not yet complete.
+## Status
+Initial source code has been committed. It has not yet been built, end-to-end tested, or deployed. AI generation requires a configured server-side API key; provider usage may have costs and free-tier limits.
